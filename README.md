@@ -18,7 +18,7 @@ In addition, I've been exploring machine learning and have been developing appli
        <img src="assets/java.gif" height="80" />
    </a>
    <a href="https://spring.io/projects/spring-boot" target="_blank">
-       <img src="https://www.vectorlogo.zone/logos/springio/springio-icon.svg" height="80" />
+       <img src="assets/spring.gif" height="80" />
    </a>
    <a href="https://python.org/" target="_blank">
        <img src="assets/python.gif" height="80" />
@@ -33,10 +33,10 @@ In addition, I've been exploring machine learning and have been developing appli
        <img src="assets/k8s.gif" height="80" />
    </a>
    <a href="https://www.typescriptlang.org/" target="_blank">
-       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" height="80" />
+       <img src="assets/typescript.gif" height="80" />
    </a>
    <a href="https://react.dev/" target="_blank">
-       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" height="80" />
+       <img src="assets/react.gif" height="80" />
    </a>
    <a href="https://www.javascript.com/" target="_blank">
        <img src="assets/js.gif" height="80" />
@@ -68,7 +68,7 @@ In addition, I've been exploring machine learning and have been developing appli
 ## Databases
 <p align="left">
    <a href="https://www.mongodb.com/" target="_blank">
-       <img src="assets/mongo.gif" height="80" />
+       <img src="assets/mongodb.gif" height="80" />
    </a>
    <a href="https://www.postgresql.org/" target="_blank">
        <img src="assets/postgresql.gif" height="80" />
