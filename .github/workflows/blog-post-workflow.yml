@@ -5,6 +5,9 @@ on:
     - cron: '0 0 * * *'  # Runs daily at midnight UTC
   workflow_dispatch:       # Allows manual trigger from GitHub Actions tab
 
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     runs-on: ubuntu-latest
@@ -18,3 +21,13 @@ jobs:
           readme_path: README.md
           comment_tag_name: BLOG-POST-LIST
           gh_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Update Substack newsletter issues
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/update_newsletter.py
+          if git diff --quiet -- README.md; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Updated with the latest newsletter issues"
+          git push
