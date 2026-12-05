@@ -20,6 +20,7 @@ jobs:
           max_post_count: 6
           readme_path: README.md
           comment_tag_name: BLOG-POST-LIST
+          disable_html_encoding: true
           gh_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Update Substack newsletter issues
         continue-on-error: true
