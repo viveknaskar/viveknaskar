@@ -33,9 +33,9 @@ SIZE = 160      # canvas, px (the README shows icons at 80px, so this is 2x)
 LOGO = 128      # logo height inside the canvas, px
 FRAMES = 4      # same as js.gif
 FRAME_MS = 110  # same as js.gif
-TILT = 2.5      # max rotation per frame, degrees
-SHIFT = 2       # max offset per frame, px
-WOBBLE = 2.5    # max warp of the outline, px
+TILT = 4        # max rotation per frame, degrees
+SHIFT = 3       # max offset per frame, px
+WOBBLE = 4      # max warp of the outline, px
 GRID = 4        # warp mesh cells per side
 SEED = 7        # fixed, so every run gives the same GIF
 
