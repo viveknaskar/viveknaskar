@@ -7,6 +7,7 @@ Animations:
   atom    React: an electron travels along each of the three orbits
 
 The GIFs are 160x160 with a transparent background to match the other icons.
+An icon can swap colours in its SVG first, e.g. to make a dark-mode version.
 
 Requirements:
     brew install librsvg gifsicle   # rsvg-convert and gifsicle
@@ -32,7 +33,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 DEVICONS = "https://raw.githubusercontent.com/devicons/devicon/master/icons/{0}/{0}-original.svg"
 
-# name -> (animation, logo SVG url). The GIF is saved as assets/<name>.gif.
+# name -> (animation, logo SVG url[, {colour in SVG: replacement}]).
+# The GIF is saved as assets/<name>.gif.
 ICONS = {
     "jquery": ("wobble", DEVICONS.format("jquery")),
     "html5": ("wobble", DEVICONS.format("html5")),
@@ -42,6 +44,10 @@ ICONS = {
     "mongodb": ("wobble", DEVICONS.format("mongodb")),
     "spring": ("leaf", "https://www.vectorlogo.zone/logos/springio/springio-icon.svg"),
     "react": ("atom", DEVICONS.format("react")),
+    "gcp": ("wobble", DEVICONS.format("googlecloud")),
+    # AWS's "aws" text is dark navy: the README shows aws-dark.gif in dark mode.
+    "aws": ("wobble", DEVICONS.format("amazonwebservices")),
+    "aws-dark": ("wobble", DEVICONS.format("amazonwebservices"), {"#252f3e": "#ffffff"}),
 }
 
 SIZE = 160  # canvas, px (the README shows icons at 80px, so this is 2x)
@@ -72,10 +78,17 @@ ELECTRON_CORE = 3.5    # white centre, so it stands out on the cyan orbit
 REACT_BLUE = (97, 218, 251)
 
 
-def render(url, workdir, height):
+def render(url, workdir, height, recolor=None):
     svg = workdir / "logo.svg"
     png = workdir / "logo.png"
     urllib.request.urlretrieve(url, svg)
+    if recolor:
+        text = svg.read_text()
+        for old, new in recolor.items():
+            if old not in text:
+                raise SystemExit(f"{url}: colour {old} not found in the SVG")
+            text = text.replace(old, new)
+        svg.write_text(text)
     subprocess.run(["rsvg-convert", "-h", str(height), "-a", str(svg), "-o", str(png)], check=True)
     logo = Image.open(png).convert("RGBA")
     if logo.width > height:  # very wide logos: fit the width instead
@@ -113,8 +126,8 @@ def warp(img, rng):
     return img.transform(img.size, Image.MESH, mesh, Image.BICUBIC)
 
 
-def wobble_frames(url, workdir):
-    logo = render(url, workdir, LOGO)
+def wobble_frames(url, workdir, recolor=None):
+    logo = render(url, workdir, LOGO, recolor)
     rng = random.Random(SEED)
     frames = []
     for _ in range(WOBBLE_FRAMES):
@@ -161,11 +174,11 @@ def minus(a, b):
     return Image.composite(Image.new("L", a.size, 0), a, b)
 
 
-def leaf_frames(url, workdir):
+def leaf_frames(url, workdir, recolor=None):
     """Spring logo = a green circle + a leaf (a cut-out with a green outline and a
     tip poking out of the circle). The leaf rotates around its stem over the circle."""
     big = SIZE * SS
-    logo = render(url, workdir, LOGO * SS)
+    logo = render(url, workdir, LOGO * SS, recolor)
     canvas = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     canvas.alpha_composite(logo, ((big - logo.width) // 2, (big - logo.height) // 2))
     solid = canvas.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
@@ -219,9 +232,9 @@ def leaf_frames(url, workdir):
 
 # --- atom -------------------------------------------------------------------
 
-def atom_frames(url, workdir):
+def atom_frames(url, workdir, recolor=None):
     big = SIZE * SS
-    logo = render(url, workdir, LOGO * SS)
+    logo = render(url, workdir, LOGO * SS, recolor)
     base = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     base.alpha_composite(logo, ((big - logo.width) // 2, (big - logo.height) // 2))
     cx = cy = big / 2
@@ -262,10 +275,10 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for name in args.icons or ICONS:
-        animation, url = ICONS[name]
+        animation, url, *recolor = ICONS[name]
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            frames, ms = ANIMATIONS[animation](url, tmp)
+            frames, ms = ANIMATIONS[animation](url, tmp, *recolor)
             raw = tmp / "raw.gif"
             frames[0].save(raw, save_all=True, append_images=frames[1:], duration=ms,
                            loop=0, transparency=255, disposal=2, optimize=False)

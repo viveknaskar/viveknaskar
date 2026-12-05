@@ -58,7 +58,10 @@ In addition, I've been exploring machine learning and have been developing appli
 ## Cloud Service Providers
 <p align="left">
    <a href="https://aws.amazon.com/" target="_blank">
-       <img src="assets/aws.gif" height="80" />
+       <picture>
+           <source media="(prefers-color-scheme: dark)" srcset="assets/aws-dark.gif" />
+           <img src="assets/aws.gif" height="80" alt="Amazon Web Services" />
+       </picture>
    </a>
    <a href="https://console.cloud.google.com/" target="_blank">
        <img src="assets/gcp.gif" height="80" />
