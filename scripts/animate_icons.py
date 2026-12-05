@@ -1,7 +1,8 @@
 """Generate the animated tech-icon GIFs in assets/ from devicons SVG logos.
 
-Each logo holds still for about a second, then does a coin-style spin, looping.
-The GIFs are 160x160 with a transparent background to match the other icons.
+Each logo gets the hand-drawn "boil" of assets/js.gif: 4 frames at 110ms, each
+slightly tilted, shifted and warped so the outline wobbles. The GIFs are 160x160
+with a transparent background to match the other icons.
 
 Requirements:
     brew install librsvg gifsicle   # rsvg-convert and gifsicle
@@ -17,7 +18,7 @@ the folder name when the file is "<folder>-original.svg". The GIF is named after
 the folder. Logos come from https://github.com/devicons/devicon (MIT licence).
 """
 import argparse
-import math
+import random
 import subprocess
 import tempfile
 import urllib.request
@@ -28,16 +29,15 @@ from PIL import Image
 DEVICONS = "https://raw.githubusercontent.com/devicons/devicon/master/icons/{}.svg"
 DEFAULT_ICONS = ["jquery", "html5", "css3", "tailwindcss"]
 
-SIZE = 160     # canvas, px (the README shows icons at 80px, so this is 2x)
-LOGO = 128     # logo height inside the canvas, px
-REST = 25      # frames holding still
-SPIN = 30      # frames spinning
-FRAME_MS = 40  # per frame: 25 x 40ms = 1s still, 30 x 40ms = 1.2s spin
-
-
-def ease(t):
-    """Ease-in-out from 0 to 1."""
-    return 0.5 - 0.5 * math.cos(math.pi * t)
+SIZE = 160      # canvas, px (the README shows icons at 80px, so this is 2x)
+LOGO = 128      # logo height inside the canvas, px
+FRAMES = 4      # same as js.gif
+FRAME_MS = 110  # same as js.gif
+TILT = 2.5      # max rotation per frame, degrees
+SHIFT = 2       # max offset per frame, px
+WOBBLE = 2.5    # max warp of the outline, px
+GRID = 4        # warp mesh cells per side
+SEED = 7        # fixed, so every run gives the same GIF
 
 
 def render_logo(icon, workdir):
@@ -47,19 +47,36 @@ def render_logo(icon, workdir):
     urllib.request.urlretrieve(DEVICONS.format(path), svg)
     subprocess.run(["rsvg-convert", "-h", str(LOGO), "-a", str(svg), "-o", str(png)], check=True)
     logo = Image.open(png).convert("RGBA")
-    if logo.width > SIZE:  # very wide logos: fit the width instead
-        logo = logo.resize((SIZE, round(logo.height * SIZE / logo.width)), Image.LANCZOS)
+    if logo.width > LOGO:  # very wide logos: fit the width instead
+        logo = logo.resize((LOGO, round(logo.height * LOGO / logo.width)), Image.LANCZOS)
     return logo
 
 
+def wobble(img, rng):
+    """Warp the image with a jittered mesh so straight edges look hand-drawn."""
+    step = SIZE / GRID
+    pts = [[(x * step + (rng.uniform(-WOBBLE, WOBBLE) if 0 < x < GRID else 0),
+             y * step + (rng.uniform(-WOBBLE, WOBBLE) if 0 < y < GRID else 0))
+            for x in range(GRID + 1)] for y in range(GRID + 1)]
+    mesh = []
+    for y in range(GRID):
+        for x in range(GRID):
+            box = (round(x * step), round(y * step), round((x + 1) * step), round((y + 1) * step))
+            (a, b), (c, d) = pts[y][x], pts[y + 1][x]
+            (e, f), (g, h) = pts[y + 1][x + 1], pts[y][x + 1]
+            mesh.append((box, (a, b, c, d, e, f, g, h)))
+    return img.transform(img.size, Image.MESH, mesh, Image.BICUBIC)
+
+
 def build_frames(logo):
+    rng = random.Random(SEED)
     frames = []
-    for i in range(REST + SPIN):
-        t = 0.0 if i < REST else ease((i - REST) / SPIN)
-        w = max(2, round(logo.width * abs(math.cos(2 * math.pi * t))))
+    for _ in range(FRAMES):
         canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-        canvas.paste(logo.resize((w, logo.height), Image.LANCZOS),
-                     ((SIZE - w) // 2, (SIZE - logo.height) // 2))
+        canvas.alpha_composite(logo, ((SIZE - logo.width) // 2 + rng.randint(-SHIFT, SHIFT),
+                                      (SIZE - logo.height) // 2 + rng.randint(-SHIFT, SHIFT)))
+        canvas = canvas.rotate(rng.uniform(-TILT, TILT), Image.BICUBIC)
+        canvas = wobble(canvas, rng)
         # GIF transparency is on or off per pixel: keep solid pixels, drop faint edges.
         alpha = canvas.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
         frame = canvas.convert("RGB").quantize(colors=255, method=Image.Quantize.MEDIANCUT)
