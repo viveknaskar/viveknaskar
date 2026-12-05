@@ -1,11 +1,12 @@
 // Serves the SavvyMonk Substack RSS feed from Cloudflare, because Substack
 // blocks requests from GitHub Actions runners. It only ever fetches this one
 // feed, so it cannot be used as an open proxy.
+//
+// Substack also rate-limits Cloudflare at times, so a cron trigger refreshes
+// the feed every 30 minutes and stores the last good copy in KV, which every
+// Cloudflare location can read. Requests are served from that copy.
 const FEED_URL = "https://savvymonk.substack.com/feed";
-const CACHE_SECONDS = 3600;
-// A copy of the last good feed, served when Substack rate-limits or errors.
-const LAST_GOOD_KEY = "https://substack-feed.internal/last-good";
-const LAST_GOOD_SECONDS = 7 * 24 * 3600;
+const KV_KEY = "feed";
 const ATTEMPTS = 3;
 
 async function fetchFeed() {
@@ -17,24 +18,25 @@ async function fetchFeed() {
         "User-Agent": "Mozilla/5.0 (compatible; substack-feed-proxy/1.0)",
         Accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.8",
       },
-      // Cache successes at the edge, never errors such as 429.
-      cf: { cacheTtlByStatus: { "200-299": CACHE_SECONDS, "300-599": 0 } },
     });
-    if (res.ok) return { body: await res.text() };
+    if (res.ok) {
+      const body = await res.text();
+      if (body.includes("<item>")) return { body };
+      status = 502;
+      continue;
+    }
     status = res.status;
     if (status !== 429 && status < 500) break;
   }
   return { status };
 }
 
-function feedResponse(body, method, source) {
-  return new Response(method === "HEAD" ? null : body, {
-    headers: {
-      "Content-Type": "application/rss+xml; charset=utf-8",
-      "Cache-Control": `public, max-age=${CACHE_SECONDS}`,
-      "X-Feed-Source": source,
-    },
-  });
+async function refresh(env) {
+  const result = await fetchFeed();
+  if (result.body) {
+    await env.FEED.put(KV_KEY, result.body, { metadata: { fetchedAt: new Date().toISOString() } });
+  }
+  return result;
 }
 
 export default {
@@ -43,25 +45,25 @@ export default {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
 
-    const cache = caches.default;
-    const result = await fetchFeed();
-
-    if (result.body) {
-      const copy = new Response(result.body, {
-        headers: {
-          "Content-Type": "application/rss+xml; charset=utf-8",
-          "Cache-Control": `public, max-age=${LAST_GOOD_SECONDS}`,
-        },
-      });
-      ctx.waitUntil(cache.put(LAST_GOOD_KEY, copy));
-      return feedResponse(result.body, request.method, "live");
+    let { value: body, metadata } = await env.FEED.getWithMetadata(KV_KEY);
+    if (!body) {
+      const result = await refresh(env);
+      if (!result.body) return new Response(`Upstream feed returned ${result.status}`, { status: 502 });
+      body = result.body;
+      metadata = { fetchedAt: new Date().toISOString() };
     }
 
-    const lastGood = await cache.match(LAST_GOOD_KEY);
-    if (lastGood) {
-      return feedResponse(await lastGood.text(), request.method, "last-good");
-    }
+    return new Response(request.method === "HEAD" ? null : body, {
+      headers: {
+        "Content-Type": "application/rss+xml; charset=utf-8",
+        "Cache-Control": "public, max-age=900",
+        "X-Feed-Fetched-At": metadata?.fetchedAt ?? "unknown",
+      },
+    });
+  },
 
-    return new Response(`Upstream feed returned ${result.status}`, { status: 502 });
+  async scheduled(controller, env, ctx) {
+    const result = await refresh(env);
+    if (!result.body) console.error(`Feed refresh failed with status ${result.status}`);
   },
 };

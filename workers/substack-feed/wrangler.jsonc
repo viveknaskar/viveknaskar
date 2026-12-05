@@ -4,5 +4,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Last good copy of the feed, readable from every Cloudflare location
+  "kv_namespaces": [{ "binding": "FEED", "id": "df7e90396a1d4c48943a4d429f976274" }],
+  // Refresh the stored feed every 30 minutes
+  "triggers": { "crons": ["*/30 * * * *"] }
 }
