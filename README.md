@@ -42,16 +42,16 @@ In addition, I've been exploring machine learning and have been developing appli
        <img src="assets/js.gif" height="80" />
    </a>
    <a href="https://jquery.com/" target="_blank">
-       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jquery/jquery-original.svg" height="80" />
+       <img src="assets/jquery.gif" height="80" />
    </a>
    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">
-       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" height="80" />
+       <img src="assets/html5.gif" height="80" />
    </a>
    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">
-       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" height="80" />
+       <img src="assets/css3.gif" height="80" />
    </a>
    <a href="https://tailwindcss.com/" target="_blank">
-       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" height="80" />
+       <img src="assets/tailwindcss.gif" height="80" />
    </a>
 </p>
 
