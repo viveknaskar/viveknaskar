@@ -41,6 +41,18 @@ In addition, I've been exploring machine learning and have been developing appli
    <a href="https://www.javascript.com/" target="_blank">
        <img src="assets/js.gif" height="80" />
    </a>
+   <a href="https://jquery.com/" target="_blank">
+       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jquery/jquery-original.svg" height="80" />
+   </a>
+   <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">
+       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" height="80" />
+   </a>
+   <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">
+       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" height="80" />
+   </a>
+   <a href="https://tailwindcss.com/" target="_blank">
+       <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" height="80" />
+   </a>
 </p>
 
 ## Cloud Service Providers
