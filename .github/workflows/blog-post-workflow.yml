@@ -23,11 +23,12 @@ jobs:
           gh_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Update Substack newsletter issues
         continue-on-error: true
-        run: |
-          python3 .github/scripts/update_newsletter.py
-          if git diff --quiet -- README.md; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "Updated with the latest newsletter issues"
-          git push
+        uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b  # 1.9.8
+        with:
+          # Substack blocks GitHub runners, so the feed comes through our Cloudflare Worker (workers/substack-feed)
+          feed_list: "https://substack-feed.thedeveloperstory4u.workers.dev"
+          max_post_count: 6
+          readme_path: README.md
+          comment_tag_name: NEWSLETTER-POST-LIST
+          commit_message: "Updated with the latest newsletter issues"
+          gh_token: ${{ secrets.GITHUB_TOKEN }}
