@@ -30,5 +30,6 @@ jobs:
           max_post_count: 6
           readme_path: README.md
           comment_tag_name: NEWSLETTER-POST-LIST
+          disable_html_encoding: true
           commit_message: "Updated with the latest newsletter issues"
           gh_token: ${{ secrets.GITHUB_TOKEN }}
