@@ -1,4 +1,9 @@
-# Default ignored files
-/shelf/
-/.idea/workspace.xml
-.idea
+# JetBrains IDE settings
+.idea/
+
+# macOS
+.DS_Store
+
+# Cloudflare Worker build output and dependencies (workers/substack-feed)
+.wrangler/
+node_modules/
