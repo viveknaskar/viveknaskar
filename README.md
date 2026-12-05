@@ -15,22 +15,22 @@ In addition, I've been exploring machine learning and have been developing appli
 ## Technologies & Tools
 <p align="left">
    <a href="https://www.java.com/en/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/java.gif" height="80" />
+       <img src="assets/java.gif" height="80" />
    </a>
    <a href="https://spring.io/projects/spring-boot" target="_blank">
        <img src="https://www.vectorlogo.zone/logos/springio/springio-icon.svg" height="80" />
    </a>
    <a href="https://python.org/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/python.gif" height="80" />
+       <img src="assets/python.gif" height="80" />
    </a>
    <a href="https://microservices.io/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/microservices.gif" height="80" />
+       <img src="assets/microservices.gif" height="80" />
    </a>
    <a href="https://www.docker.com/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/docker.gif" height="80" />
+       <img src="assets/docker.gif" height="80" />
    </a>
    <a href="https://kubernetes.io/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/k8s.gif" height="80" />
+       <img src="assets/k8s.gif" height="80" />
    </a>
    <a href="https://www.typescriptlang.org/" target="_blank">
        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" height="80" />
@@ -39,30 +39,30 @@ In addition, I've been exploring machine learning and have been developing appli
        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" height="80" />
    </a>
    <a href="https://www.javascript.com/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/js.gif" height="80" />
+       <img src="assets/js.gif" height="80" />
    </a>
 </p>
 
 ## Cloud Service Providers
 <p align="left">
    <a href="https://aws.amazon.com/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/aws.gif" height="80" />
+       <img src="assets/aws.gif" height="80" />
    </a>
    <a href="https://console.cloud.google.com/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/gcp.gif" height="80" />
+       <img src="assets/gcp.gif" height="80" />
    </a>
 </p>
 
 ## Databases
 <p align="left">
    <a href="https://www.mongodb.com/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/mongo.gif" height="80" />
+       <img src="assets/mongo.gif" height="80" />
    </a>
    <a href="https://www.postgresql.org/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/postgresql.gif" height="80" />
+       <img src="assets/postgresql.gif" height="80" />
    </a>
    <a href="https://redis.io/" target="_blank">
-       <img src="https://raw.githubusercontent.com/viveknaskar/viveknaskar/master/assets/redis.gif" height="80" />
+       <img src="assets/redis.gif" height="80" />
    </a>
 </p>
 
