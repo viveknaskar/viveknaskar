@@ -77,7 +77,7 @@ In addition, I've been exploring machine learning and have been developing appli
 
 ## Latest Medium Posts
 <!-- BLOG-POST-LIST:START -->
-- [Everything You Need To Know About OAuth, OIDC, and SAML, In Brief](https://levelup.gitconnected.com/everything-you-need-to-know-about-oauth-oidc-and-saml-in-brief-f96ccc3359bd?source=rss-873738f2db55------2)
+- [Everything You Need To Know About OAuth, OIDC, And SAML, In Brief](https://levelup.gitconnected.com/everything-you-need-to-know-about-oauth-oidc-and-saml-in-brief-f96ccc3359bd?source=rss-873738f2db55------2)
 - [I Tried Turning Claude Into A Video Editor With 15 Free GitHub Repos](https://levelup.gitconnected.com/i-tried-turning-claude-into-a-video-editor-with-15-free-github-repos-c7937125c35e?source=rss-873738f2db55------2)
 - [The AI Business Is Not Sustainable, And Even The Companies Winning It Are Starting To Admit It](https://levelup.gitconnected.com/the-ai-business-is-not-sustainable-and-even-the-companies-winning-it-are-starting-to-admit-it-c2fadb1a9e48?source=rss-873738f2db55------2)
 - [Microsoft Authenticator Had One Job, and It Trusted the Wrong App](https://levelup.gitconnected.com/microsoft-authenticator-had-one-job-and-it-trusted-the-wrong-app-25e99b45cb9a?source=rss-873738f2db55------2)
