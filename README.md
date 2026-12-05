@@ -92,7 +92,7 @@ In addition, I've been exploring machine learning and have been developing appli
 - [Anthropic Denies Claude Sabotage Claims After a Viral Three-Million Post Accused It](https://savvymonk.substack.com/p/anthropic-denies-claude-sabotage)
 - [SAP Confirms Security Incident After Suspicious GitHub Activity](https://savvymonk.substack.com/p/sap-confirms-security-incident-after)
 - [Three xAI Co-Founders Built a Trillion-Page Time Machine So AI Can Practise Predicting the Future](https://savvymonk.substack.com/p/three-xai-co-founders-built-a-trillion)
-- [Anthropic's Levent Alpöge Proves the Riemann Hypothesis With Claude After 167 Years](https://savvymonk.substack.com/p/anthropics-levent-alpoge-proves-the)
+- [Anthropic&#39;s Levent Alpöge Proves the Riemann Hypothesis With Claude After 167 Years](https://savvymonk.substack.com/p/anthropics-levent-alpoge-proves-the)
 <!-- NEWSLETTER-POST-LIST:END -->
 
 ## Connect With Me
