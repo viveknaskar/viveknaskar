@@ -102,12 +102,12 @@ In addition, I've been exploring machine learning and have been developing appli
 
 ## Latest Newsletter Issues
 <!-- NEWSLETTER-POST-LIST:START -->
+- [OpenAI and Anthropic Say Their Unreleased Models Found Weaknesses in the Maths Protecting the Internet](https://savvymonk.substack.com/p/openai-and-anthropic-say-their-unreleased)
 - [China's New Robot Export Rules Hit Unitree Hardest, With 44% of Its Revenue Coming From Abroad](https://savvymonk.substack.com/p/chinas-new-robot-export-rules-hit)
 - [Jensen Huang Spent Eleven Hours Telling Congress He Could Not Recall How Many Chips Nvidia Sold Megaspeed](https://savvymonk.substack.com/p/jensen-huang-spent-eleven-hours-telling)
 - [OpenAI Says Apple Rehired an Engineer Who Left With Over 100 Device Files](https://savvymonk.substack.com/p/openai-says-apple-rehired-an-engineer)
 - [Anthropic Denies Claude Sabotage Claims After a Viral Three-Million Post Accused It](https://savvymonk.substack.com/p/anthropic-denies-claude-sabotage)
 - [SAP Confirms Security Incident After Suspicious GitHub Activity](https://savvymonk.substack.com/p/sap-confirms-security-incident-after)
-- [Three xAI Co-Founders Built a Trillion-Page Time Machine So AI Can Practise Predicting the Future](https://savvymonk.substack.com/p/three-xai-co-founders-built-a-trillion)
 <!-- NEWSLETTER-POST-LIST:END -->
 
 ## Connect With Me
