@@ -102,12 +102,12 @@ In addition, I've been exploring machine learning and have been developing appli
 
 ## Latest Newsletter Issues
 <!-- NEWSLETTER-POST-LIST:START -->
+- [Anthropic Will Pay Labs 220,000 Dollars Each to Prove Claude Right About Biology](https://savvymonk.substack.com/p/anthropic-will-pay-labs-220000-dollars)
 - [OpenAI's Skydive Cuts a Computer Task From Eleven Minutes to Two](https://savvymonk.substack.com/p/openais-skydive-cuts-a-computer-task)
 - [Google Lets Gemini Decide When to Run Your Chrome Skills](https://savvymonk.substack.com/p/google-lets-gemini-decide-when-to)
 - [Claude Duet Is Out Of Preview In 150+ Countries](https://savvymonk.substack.com/p/claude-duet-is-out-of-preview-in)
 - [OpenAI and Anthropic Say Their Unreleased Models Found Weaknesses in the Maths Protecting the Internet](https://savvymonk.substack.com/p/openai-and-anthropic-say-their-unreleased)
 - [China's New Robot Export Rules Hit Unitree Hardest, With 44% of Its Revenue Coming From Abroad](https://savvymonk.substack.com/p/chinas-new-robot-export-rules-hit)
-- [Jensen Huang Spent Eleven Hours Telling Congress He Could Not Recall How Many Chips Nvidia Sold Megaspeed](https://savvymonk.substack.com/p/jensen-huang-spent-eleven-hours-telling)
 <!-- NEWSLETTER-POST-LIST:END -->
 
 ## Connect With Me
