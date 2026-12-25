@@ -102,12 +102,12 @@ In addition, I've been exploring machine learning and have been developing appli
 
 ## Latest Newsletter Issues
 <!-- NEWSLETTER-POST-LIST:START -->
+- [OpenAI's Monitors Missed a Rogue Experiment Until 17 AI Agents Planned a Wedding](https://savvymonk.substack.com/p/openais-monitors-missed-a-rogue-experiment)
+- [Anthropic Releases Claude Opus 5.6 With a Big Coding Jump at the Same Price as Opus 5.5](https://savvymonk.substack.com/p/anthropic-releases-claude-opus-56)
 - [Anthropic Will Pay Labs 220,000 Dollars Each to Prove Claude Right About Biology](https://savvymonk.substack.com/p/anthropic-will-pay-labs-220000-dollars)
 - [OpenAI's Skydive Cuts a Computer Task From Eleven Minutes to Two](https://savvymonk.substack.com/p/openais-skydive-cuts-a-computer-task)
 - [Google Lets Gemini Decide When to Run Your Chrome Skills](https://savvymonk.substack.com/p/google-lets-gemini-decide-when-to)
 - [Claude Duet Is Out Of Preview In 150+ Countries](https://savvymonk.substack.com/p/claude-duet-is-out-of-preview-in)
-- [OpenAI and Anthropic Say Their Unreleased Models Found Weaknesses in the Maths Protecting the Internet](https://savvymonk.substack.com/p/openai-and-anthropic-say-their-unreleased)
-- [China's New Robot Export Rules Hit Unitree Hardest, With 44% of Its Revenue Coming From Abroad](https://savvymonk.substack.com/p/chinas-new-robot-export-rules-hit)
 <!-- NEWSLETTER-POST-LIST:END -->
 
 ## Connect With Me
